@@ -114,13 +114,13 @@
 			<p>6.3. While we take security seriously, no method of transmission over the internet is 100% secure.</p>
 
 			<h2 class="mt-8 mb-4 text-2xl font-medium">7. Data retention</h2>
-			<p>8.1. We retain your account information for as long as your account is active and the data is needed.</p>
+			<p>7.1. We retain your account information for as long as your account is active and the data is needed.</p>
 			<p>
-				8.2. Bug reports and related data are retained until you (or we, e.g. if they violate our terms) delete them.
+				7.2. Bug reports and related data are retained until you (or we, e.g. if they violate our terms) delete them.
 			</p>
-			<p>8.3. Technical logs and analytics data are retained for up to 12 months.</p>
+			<p>7.3. Technical logs and analytics data are retained for up to 12 months.</p>
 			<p>
-				8.4. After account deletion, we may retain some information as required by law or for legitimate business
+				7.4. After account deletion, we may retain some information as required by law or for legitimate business
 				purposes.
 			</p>
 
