@@ -7,47 +7,36 @@ on:
 
 jobs:
   deploy-primary:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
 
     steps:
-      - name: Install SSH keys
+      - name: Pull the repo onto the runner
+        uses: actions/checkout@v4
+
+      - name: Create the .env file
+        run: printf '%s\n' "$ENV_FILE" > .env
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+
+      - name: Build the Docker image
+        run: docker build -t bugspot-app .
+
+      - name: Set up SSH
         run: |
           install -m 600 -D /dev/null ~/.ssh/id_rsa
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
           ssh-keyscan -H ${{ secrets.SSH_HOST }} > ~/.ssh/known_hosts
 
-      - name: Connect to server, build image, and deploy
+      - name: Upload the image to the server
+        shell: bash
+        run: docker save bugspot-app | gzip | ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} 'gunzip | docker load'
+
+      - name: Restart the container
         run: |
-          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
-            # Makes the shell exit if any command returns failure (for loud errors)
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} '
             set -e
-
-            cd ${{ secrets.WORK_DIR }}
-
-            # Write .env file from secret
-            echo '${{ secrets.ENV_FILE }}' > .env
-
-            # Pull latest changes from Git
-            git checkout main
-            git pull
-
-            # Build Docker image without caching
-            docker build --no-cache -t bugspot-app .
-
-            # Check if container exists
-            if ! docker ps -a --format '{{.Names}}' | grep -q "^bugspot-app$"; then
-              echo "Container bugspot-app does not exist, creating..."
-              docker run -d -p 3010:3010 --network host --restart unless-stopped --name bugspot-app bugspot-app
-            else
-              echo "Container bugspot-app exists, stopping and removing..."
-              docker stop bugspot-app || true
-              docker rm bugspot-app || true
-              docker run -d -p 3010:3010 --network host --restart unless-stopped --name bugspot-app bugspot-app
-            fi
-
-            # Cleanup dangling images from build stage
+            docker stop bugspot-app || true
+            docker rm bugspot-app || true
+            docker run -d -p 3010:3010 --network host --restart unless-stopped --name bugspot-app bugspot-app
             docker image prune -f
-          EOF
-
-      - name: Cleanup SSH
-        run: rm -rf ~/.ssh
+          '
