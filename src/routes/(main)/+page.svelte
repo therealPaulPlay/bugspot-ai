@@ -14,7 +14,7 @@
 		NotebookPen,
 		CornerLeftDown,
 		Github,
-	} from "lucide-svelte";
+	} from "@lucide/svelte";
 	import { goto } from "$app/navigation";
 	import { user } from "$lib/stores/account";
 	import * as Dialog from "$lib/components/ui/dialog";

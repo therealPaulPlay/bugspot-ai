@@ -3,7 +3,7 @@
 	import { Button } from "$lib/components/ui/button";
 	import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "$lib/components/ui/card";
 	import { Badge } from "$lib/components/ui/badge";
-	import { Check, CheckCircle, Crown, Mail, UserRoundCog, Bug, Zap, Rocket, PlaneTakeoff } from "lucide-svelte";
+	import { Check, CheckCircle, Crown, Mail, UserRoundCog, Bug, Zap, Rocket, PlaneTakeoff } from "@lucide/svelte";
 	import { Spinner } from "$lib/components/ui/spinner";
 	import { goto } from "$app/navigation";
 	import { tiers } from "$lib/stores/tiers";

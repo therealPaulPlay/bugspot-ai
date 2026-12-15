@@ -7,7 +7,7 @@
 	import { Checkbox } from "$lib/components/ui/checkbox";
 	import * as Select from "$lib/components/ui/select/index.js";
 	import * as Alert from "$lib/components/ui/alert/index.js";
-	import { CheckCircle2, Github } from "lucide-svelte";
+	import { CheckCircle2, Github } from "@lucide/svelte";
 	import { Spinner } from "$lib/components/ui/spinner";
 	import { betterFetch } from "$lib/utils/betterFetch";
 	import { toast } from "svelte-sonner";

@@ -1,7 +1,7 @@
 <script>
 	import { page } from "$app/state";
 	import { Button } from "$lib/components/ui/button";
-	import { Home, RefreshCw } from "lucide-svelte";
+	import { Home, RefreshCw } from "@lucide/svelte";
 	import { goto } from "$app/navigation";
 </script>
 

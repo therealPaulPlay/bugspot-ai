@@ -1,5 +1,5 @@
 <script>
-	import { ArrowLeft, ArrowRight, Info, Plus, Minus, Upload, XCircle, Send, X } from "lucide-svelte";
+	import { ArrowLeft, ArrowRight, Info, Plus, Minus, Upload, XCircle, Send, X } from "@lucide/svelte";
 	import { Spinner } from "$lib/components/ui/spinner";
 	import Button from "./ui/button/button.svelte";
 	import { fade, fly, scale } from "svelte/transition";

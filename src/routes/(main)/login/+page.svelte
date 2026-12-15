@@ -4,7 +4,7 @@
 	import { goto } from "$app/navigation";
 	import { Button } from "$lib/components/ui/button";
 	import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "$lib/components/ui/card";
-	import { Github } from "lucide-svelte";
+	import { Github } from "@lucide/svelte";
 	import { Spinner } from "$lib/components/ui/spinner";
 	import { betterFetch } from "$lib/utils/betterFetch";
 	import { toast } from "svelte-sonner";

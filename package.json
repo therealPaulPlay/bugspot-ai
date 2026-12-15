@@ -42,7 +42,6 @@
 		"dotenv": "^17.0.1",
 		"drizzle-orm": "^0.44.2",
 		"jsonwebtoken": "^9.0.2",
-		"lucide-svelte": "^0.525.0",
 		"mode-watcher": "^1.1.0",
 		"mysql2": "^3.14.1",
 		"node-cron": "^4.2.0",

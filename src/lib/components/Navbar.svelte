@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from "svelte";
-	import { Sun, Moon, Bug, User, LogOut, Trash2, CreditCard, ChevronDown, Github, Eclipse } from "lucide-svelte";
+	import { Sun, Moon, Bug, User, LogOut, Trash2, CreditCard, ChevronDown, Github, Eclipse } from "@lucide/svelte";
 	import { Spinner } from "$lib/components/ui/spinner";
 	import Button from "./ui/button/button.svelte";
 	import {
